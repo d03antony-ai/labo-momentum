@@ -43,3 +43,20 @@ Réplication de l'article **Lim, Zohren & Roberts (2019)**, *Enhancing Time Seri
 - Réduire la taille du réseau et augmenter la régularisation
 - Validation walk-forward sur plusieurs fenêtres
 - Test sur plusieurs graines aléatoires pour mesurer la stabilité
+### 30/11/2026 · deep_momentum_alpaca_v2
+
+**Testé**
+- Erreur 401 Authorization Required au chargement des prix.
+- Cause trouvée dans prix_alpaca, la fonction cle cherchait ALPACA_API_KEY au lieu de mes secrets Colab.
+- Correction avec cle("APCA_API_KEY_ID") et cle("APCA_API_SECRET_KEY"), puis Restart session.
+- Mêmes noms corrigés dans la cellule des ordres, test en DRY_RUN OK.
+
+**Observé**
+- Flux SIP accepté, 2742 jours de prix pour 16 ETF, du 04/01/2016 au 27/11/2026.
+- Capital fictif 50 000 $, 9 ordres simulés, rien envoyé à Alpaca.
+
+**Pas encore compris**
+- (ce qui reste flou pour toi)
+
+**Prochaine étape**
+- Réduire le surapprentissage, n_caches 16 → 8 et dropout 0.3 → 0.5, puis comparer les graphiques d'apprentissage.
