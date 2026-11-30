@@ -56,7 +56,14 @@ Réplication de l'article **Lim, Zohren & Roberts (2019)**, *Enhancing Time Seri
 - Capital fictif 50 000 $, 9 ordres simulés, rien envoyé à Alpaca.
 
 **Pas encore compris**
-- (ce qui reste flou pour toi)
+- Pourqoui deux lancements identiques donnent des résultats si différents
 
 **Prochaine étape**
 - Réduire le surapprentissage, n_caches 16 → 8 et dropout 0.3 → 0.5, puis comparer les graphiques d'apprentissage.
+
+**Étape 2, réduction du surapprentissage**
+- Avant (n_caches 16, dropout 0.3) : Sharpe test 0,79.
+- Après (n_caches 8, dropout 0.5) : Sharpe test -0,40, rendement -1,2 %.
+- La validation reste négative dans les deux cas, l'écart train/validation ne baisse presque pas.
+- Deux lancements avec le même réglage donnent des courbes très différentes, le modèle est instable.
+- Conclusion : un seul essai ne prouve rien, il faut tester plusieurs graines.
