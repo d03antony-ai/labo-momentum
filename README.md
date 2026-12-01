@@ -67,3 +67,23 @@ Réplication de l'article **Lim, Zohren & Roberts (2019)**, *Enhancing Time Seri
 - La validation reste négative dans les deux cas, l'écart train/validation ne baisse presque pas.
 - Deux lancements avec le même réglage donnent des courbes très différentes, le modèle est instable.
 - Conclusion : un seul essai ne prouve rien, il faut tester plusieurs graines.
+
+### 01/12/2026   . reseau _sinus_learning_rate.
+
+**Testé**
+- Réseau à une couche cachée codé à la main, appris sur un sinus , graine fixée (seed 0).
+- lr 0.5, 0.05 et 0.001 sur 5000 tours, puis 0.001 sur 50000 tours.
+
+**Observé**
+- lr 0.5 : diverge, erreur nan, overflow.
+- lr 0.05 : erreur 0.0032, bon réglage.
+- lr 0.001 : erreur 0.0341 en 5000 tours, 0.0059 en 50000 tours.
+- Même graine, mêmes chiffres à chaque relance.
+
+ **Compris**
+ - Trop grand, ça diverge.Trop petit, ça coûte du temps.
+ - La graine fixe le hasard du départ. C'est ce qui manquait dans mon "pas    encore compris" du 30/11.
+  
+
+  
+  
