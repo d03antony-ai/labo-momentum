@@ -83,7 +83,23 @@ Réplication de l'article **Lim, Zohren & Roberts (2019)**, *Enhancing Time Seri
  **Compris**
  - Trop grand, ça diverge.Trop petit, ça coûte du temps.
  - La graine fixe le hasard du départ. C'est ce qui manquait dans mon "pas    encore compris" du 30/11.
-  
 
-  
+ ### 03/12/2026 · deep_momentum_alpaca_v2, relance
+
+**Testé**
+- v2 relancée avec 16 caches, dropout 0.3, seed 42.
+
+**Observé**
+- Sharpe LSTM 0.59 (0.58 le 23/11), buy & hold 1.28, Moskowitz 0.64.
+- Perte max LSTM -4.9 %, la plus faible des stratégies.
+- Validation qui chute dès l'époque 1, train qui monte.
+
+**Compris**
+- Même graine, même résultat, le notebook est reproductible.
+- Surapprentissage net, le modèle apprend le bruit du passé.
+- À faire, tester 8 caches et dropout 0.5 avec plusieurs graines.
+
+ 
+
+
   
