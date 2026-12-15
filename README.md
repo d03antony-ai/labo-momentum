@@ -99,7 +99,19 @@ Réplication de l'article **Lim, Zohren & Roberts (2019)**, *Enhancing Time Seri
 - Surapprentissage net, le modèle apprend le bruit du passé.
 - À faire, tester 8 caches et dropout 0.5 avec plusieurs graines.
 
- 
+###  15/12/2026 . garch_spy
 
+**Testé** : GARCH(1,1) codé à la main (log-vraisemblance  + Nelder-Mead) sur le SPY,
+comparé à la librairie arch, sur 11 mois, 23 mois et 2015-2026 (2994 jours).
+
+**Observé** : persistance alpha+beta 0,897 puis 0,948 puis 0,966, demi-vie 6 puis 13
+puis 20 jours. Sur 2015-2026, omega 0,0415, alpha 0,173, beta 0,793, vol long
+terme 17,6 % (vol réelle 17,66 %). Écart  avec arch inférieur à 3 %
+Kurtosis des rendements 14,18 (Krach Covid 2020, choc avril 2025) .
+
+**Compris** : un GARCH a besoin de beaucoup d'années pour estimer la persistance.
+Dans Colab, toujours faire Run all après un changement, sinon des cellules gardent les anciennes données.
+
+**Idée suivante** :GJR-GARCH pour l'effet de levier (alpha élevé, beta bas).
 
   
