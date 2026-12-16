@@ -114,4 +114,9 @@ Dans Colab, toujours faire Run all après un changement, sinon des cellules gard
 
 **Idée suivante** :GJR-GARCH pour l'effet de levier (alpha élevé, beta bas).
 
-  
+
+ ### 16/12/2026 · v2, modèle réduit
+- **Testé** n_caches=8, dropout=0.5, seed 42
+- **Observé** Sharpe LSTM 0,26 (contre 0,59 le 03/12), buy & hold 1,23, Moskowitz 0,55. Validation qui chute dès l'époque 0
+- **Compris** Réduire le modèle ne règle pas le surapprentissage. Le problème vient plutôt du peu de données (864 séquences) 
+- **Idée suivante** tester plusieurs graines (1 à 5) avec les deux réglages et comparer la moyenne des Sharpe
