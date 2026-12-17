@@ -120,3 +120,9 @@ Dans Colab, toujours faire Run all après un changement, sinon des cellules gard
 - **Observé** Sharpe LSTM 0,26 (contre 0,59 le 03/12), buy & hold 1,23, Moskowitz 0,55. Validation qui chute dès l'époque 0
 - **Compris** Réduire le modèle ne règle pas le surapprentissage. Le problème vient plutôt du peu de données (864 séquences) 
 - **Idée suivante** tester plusieurs graines (1 à 5) avec les deux réglages et comparer la moyenne des Sharpe
+  
+### 17/12/2026 · v2, plusieurs graines
+- **Testé** (16, 0.3) et (8, 0.5), graines 1 à 5, EarlyStopping patience 10
+- **Observé** 16/0.3 Sharpe moyen 0,66 (std 0,26). 8/0.5 Sharpe moyen 0,34 (std 0,46), de -0,22 à 0,93
+- **Compris** une seule graine ne suffit pas pour comparer. 16/0.3 meilleur et plus stable. Toujours sous le buy & hold (1,23)
+- **Idée suivante** walk-forward sur plusieurs fenêtres avec 16/0.3
