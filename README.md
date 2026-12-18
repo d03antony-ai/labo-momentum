@@ -126,3 +126,9 @@ Dans Colab, toujours faire Run all après un changement, sinon des cellules gard
 - **Observé** 16/0.3 Sharpe moyen 0,66 (std 0,26). 8/0.5 Sharpe moyen 0,34 (std 0,46), de -0,22 à 0,93
 - **Compris** une seule graine ne suffit pas pour comparer. 16/0.3 meilleur et plus stable. Toujours sous le buy & hold (1,23)
 - **Idée suivante** walk-forward sur plusieurs fenêtres avec 16/0.3
+
+### 18/12/2026 · v2, walk-forward
+- **Testé** walk-forward 2020-2026, modèle 16/0.3 réentraîné chaque année sur tout le passé, 3 graines par année
+- **Observé** Sharpe moyen LSTM 0,13, contre buy & hold 0,69, Moskowitz 0,58, Baz MACD 0,52. En 2022, Moskowitz 0,76 et Baz 1,15, mais LSTM -0,93 et buy & hold -1,30
+- **Compris** le LSTM ne bat pas les règles simples et ne protège pas en 2022, il n'a pas appris le momentum. Trop peu de données (16 ETF) pour un réseau de neurones. Les écarts viennent surtout de la période, pas des graines
+- **Idée suivante** clore la v2, passer à la v3 Slow Momentum
