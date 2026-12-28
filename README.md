@@ -132,3 +132,9 @@ Dans Colab, toujours faire Run all après un changement, sinon des cellules gard
 - **Observé** Sharpe moyen LSTM 0,13, contre buy & hold 0,69, Moskowitz 0,58, Baz MACD 0,52. En 2022, Moskowitz 0,76 et Baz 1,15, mais LSTM -0,93 et buy & hold -1,30
 - **Compris** le LSTM ne bat pas les règles simples et ne protège pas en 2022, il n'a pas appris le momentum. Trop peu de données (16 ETF) pour un réseau de neurones. Les écarts viennent surtout de la période, pas des graines
 - **Idée suivante** clore la v2, passer à la v3 Slow Momentum
+
+### 28/12/2026 · slow_momentum_v3
+- **Testé** : détecteur de rupture (processus gaussien, 63 jours) sur SPY, un point par semaine.
+- **Observé** : 540 points, moyenne 0,62. Passe de 0,50 à 1,00 entre le 19 et le 26/02/2020. Même moyenne (0,62) sur des données au hasard.
+  - **Compris** : le détecteur voit le Covid, mais il sonne aussi pour rien. Je ne peux pas encore lui faire confiance tout seul
+- **Idée suivante** : calculer le signal sur les 16 ETF, l'ajouter au LSTM et essayer d'autres codes
