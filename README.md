@@ -136,5 +136,12 @@ Dans Colab, toujours faire Run all après un changement, sinon des cellules gard
 ### 28/12/2026 · slow_momentum_v3
 - **Testé** : détecteur de rupture (processus gaussien, 63 jours) sur SPY, un point par semaine.
 - **Observé** : 540 points, moyenne 0,62. Passe de 0,50 à 1,00 entre le 19 et le 26/02/2020. Même moyenne (0,62) sur des données au hasard.
-  - **Compris** : le détecteur voit le Covid, mais il sonne aussi pour rien. Je ne peux pas encore lui faire confiance tout seul
+- **Compris** : le détecteur voit le Covid, mais il sonne aussi pour rien. Je ne peux pas encore lui faire confiance tout seul
 - **Idée suivante** : calculer le signal sur les 16 ETF, l'ajouter au LSTM et essayer d'autres codes
+
+### 29/12/2026 · slow_momentum_v3, walk-forward
+- **Testé** sévérité et position de la rupture sur 16 ETF, ajoutées au LSTM (10 variables). Walk-forward 2020-2026, 16/0.3, 3 graines
+- **Observé** Sharpe moyen LSTM environ 0,15, contre 0,13 en v2, Moskowitz 0,58 et buy & hold 0,69. 2022 à -1,16, 2025 à 1,55. Validation qui chute dès les premières époques
+- **Compris** ajouter deux signaux n'ajoute pas de données. Avec 864 séquences, le LSTM apprend le passé par coeur et se trompe sur les années nouvelles
+- **Pas encore compris** le détail des formules du processus gaussien (matern, nlml)
+- **Idée suivante** clore la v3
