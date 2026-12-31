@@ -1,0 +1,193 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNKx70mWAPN2wIpmukC00hr",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/d03antony-ai/labo-momentum/blob/main/mini_gbt.ipynb.\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xe_PyUlhU93u",
+        "outputId": "a8da729e-eef4-40dc-f9f9-3f43982c5e15"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Longuer : 1115394\n",
+            "First Citizen:\n",
+            "Before we proceed any further, hear me speak.\n",
+            "\n",
+            "All:\n",
+            "Speak, speak.\n",
+            "\n",
+            "First Citizen:\n",
+            "You\n",
+            "Nombre de lettres : 65\n",
+            "[14, 53, 52, 48, 53, 59, 56]\n",
+            "Bonjour\n"
+          ]
+        }
+      ],
+      "source": [
+        "import requests\n",
+        "url = \"https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt\"\n",
+        "texte = requests.get(url).text\n",
+        "print(\"Longuer :\", len(texte))\n",
+        "print(texte[:100])\n",
+        "\n",
+        "lettres = sorted(set(texte))\n",
+        "vocab = len(lettres)\n",
+        "vers_nombre = {c: i for i, c in enumerate(lettres)}\n",
+        "vers_lettre = {i: c for i, c in enumerate(lettres)}\n",
+        "\n",
+        "def encoder(mot):\n",
+        "    return[vers_nombre\n",
+        "     [c] for c in mot]\n",
+        "\n",
+        "def decoder(nombres):\n",
+        "    return \"\".join([vers_lettre[i] for i in nombres])\n",
+        "\n",
+        "print(\"Nombre de lettres :\", vocab)\n",
+        "print(encoder(\"Bonjour\"))\n",
+        "print(decoder(encoder(\"Bonjour\")))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(encoder(\"Tarik\"))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "NDhjQUM6Z5_k",
+        "outputId": "0caceb33-72a3-42c2-eeb8-ad7170a6407b"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[32, 39, 56, 47, 49]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import torch\n",
+        "donnees = torch.tensor(encoder(texte))\n",
+        "coupe = int(0.9 * len(donnees))\n",
+        "train = donnees[:coupe]\n",
+        "val = donnees[coupe:]\n",
+        "\n",
+        "bloc = 8\n",
+        "x = train[:bloc]\n",
+        "y = train[1:bloc +1]\n",
+        "\n",
+        "print(\"Train :\", len(train), \"Val :\", len(val))\n",
+        "for t in range(bloc):\n",
+        "    contexte = decoder(x[:t +1]. tolist())\n",
+        "    cible = decoder([y[t].item()])\n",
+        "    print(repr(contexte), \"->\", repr(cible))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8z2eDO6EbAl9",
+        "outputId": "fc90bb63-2467-404a-f17c-9e3ec1f2e58f"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Train : 1003854 Val : 111540\n",
+            "'F' -> 'i'\n",
+            "'Fi' -> 'r'\n",
+            "'Fir' -> 's'\n",
+            "'Firs' -> 't'\n",
+            "'First' -> ' '\n",
+            "'First ' -> 'C'\n",
+            "'First C' -> 'i'\n",
+            "'First Ci' -> 't'\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "torch.manual_seed(7)\n",
+        "lot = 4\n",
+        "\n",
+        "def tirer_lot(source):\n",
+        "    departs = torch.randint(len(source) - bloc, (lot,))\n",
+        "    x = torch.stack([source[d:d + bloc] for d in departs])\n",
+        "    y = torch.stack([source[d + 1:d + bloc +1] for d in departs])\n",
+        "    return x, y\n",
+        "\n",
+        "xb, yb =tirer_lot(train)\n",
+        "\n",
+        "\n",
+        "print(\"Taille :\", xb.shape, yb.shape)\n",
+        "for i in range(lot):\n",
+        "    print(repr(decoder(xb[i].tolist())), \"->\", repr(decoder(yb[i].tolist())))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "pD-8j3n6fCyM",
+        "outputId": "b2cf9839-c35a-458a-8859-f946c589db0a"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Taille : torch.Size([4, 8]) torch.Size([4, 8])\n",
+            "'s but ri' -> ' but rid'\n",
+            "'rdon of ' -> 'don of y'\n",
+            "\"fear'st\\n\" -> \"ear'st\\nT\"\n",
+            "'A lip of' -> ' lip of '\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
