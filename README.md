@@ -145,3 +145,15 @@ Dans Colab, toujours faire Run all après un changement, sinon des cellules gard
 - **Compris** ajouter deux signaux n'ajoute pas de données. Avec 864 séquences, le LSTM apprend le passé par coeur et se trompe sur les années nouvelles
 - **Pas encore compris** le détail des formules du processus gaussien (matern, nlml)
 - **Idée suivante** clore la v3
+
+### 31/12/2026, Mini GPT, étape 1, préparation des données
+
+**Testé** : notebook mini_gpt.ipynb, texte de Shakespeare (1 115 394 lettres, 65 différentes). Lettres changées en nombres, texte coupé en train et val, tirage de 4 morceaux de 8 lettres.
+
+**Observé** : "Tarik" donne [32, 39, 56, 47, 49]. Train 1 003 854 lettres, val 111 540. Avec la graine 7 les morceaux changent, avec 42 ils reviennent. Erreur trouvée : j'avais écrit [coupe:] pour train et val, donc les deux prenaient la fin du texte, sans message d'erreur.
+
+**Compris** : on donne des lettres, on obtient des nombres. Train est le début du texte pour apprendre, val est la fin pour tester. La graine change l'endroit où on pioche dans le texte.
+
+**Pas encore compris** : torch.stack, et comment le modèle va deviner la lettre suivante.
+
+**Idée suivante** : premier modèle simple qui devine la lettre suivante.
